@@ -1,0 +1,433 @@
+# Can one switching cycle expand both modes at the speed limit?
+
+**Xinglang Zhang** (Independent Researcher) and **Zhiqing Cui** (HKUST). Equal proposers. Supporting analysis for review, 27 December 2026.
+
+## 1. Question
+
+Two independent harmonic coordinates in a fixed-center trap have initial angular frequencies $j=1,2$. A single intensity $u$ controls both squared frequencies. Allow any measurable $0\le u\le1$ and jumps. Take $u=1$ before time zero and $u=R^{-4}$ after time $T$, where $R>1$. In coordinates $(x_j,\dot x_j/j)$ use
+$$
+ M'_j=j\begin{pmatrix}0&1\\-u&0\end{pmatrix}M_j,\qquad M_j(0)=I.
+$$
+Let $T(R)$ be the infimum duration for **both** exact endpoints
+$$
+ M_j(T)M_j(T)^\top=\operatorname{diag}(R^2,R^{-2}).
+$$
+
+For $s,t>0$ put
+$$
+ z_j(s,t)=\cos(jt)-\tfrac12 js\sin(jt),\qquad
+ L_j(s,t)=\operatorname{arcosh}\max(1,|z_j(s,t)|).
+$$
+
+**Is it true that**
+$$
+ \boxed{\displaystyle\lim_{R\to\infty}\frac{\log R}{T(R)}
+   = B:=\sup_{s,t>0}\frac{\min(L_1(s,t),L_2(s,t))}{s+t}\ ?}
+$$
+
+The right side uses one repeated off interval and one repeated full-intensity interval. We allow arbitrary controls on the left. We prove existence of the limit, a strict loss from the one-mode speed, and optimality of the proposed rate in substantial subclasses. We do not resolve the boxed equality.
+
+\newpage
+
+## 2. What must the protocol preserve?
+
+With unit mass, the Hamiltonian of each mode is $(p_j^2+j^2u x_j^2)/2$. In our coordinates a number state of index $n$ has initial covariance $(n+1/2)\hbar I/j$. Its counterpart at frequency $j/R^2$ has this scalar times the endpoint matrix in §1. Thus the width increases by $R$ and the momentum spread decreases by $R$.
+
+For this quadratic dynamics the linear map on quadratures is exact. There is no forcing. Since $\det M_j=1$, the condition is equivalent to
+$$
+ M_j=D(\log R)Q_j,\qquad
+ D(a)=\operatorname{diag}(e^a,e^{-a}),\quad Q_j\in SO(2).
+$$
+Indeed, in the initial and final oscillator units the map is just a rotation: the annihilation operator is carried to the corresponding one up to phase. This gives transport of each number state up to phase, not just a moment match for a particular temperature. No phases are prescribed.
+
+The two rows of $M_j$ also give the usual width description. With $b_j$ the norm of the first row, its derivative is $j$ times the row inner product divided by $b_j$. The determinant gives
+$$
+ b_j''=j^2(b_j^{-3}-u b_j).
+$$
+The initial data are $(1,0)$ and the target $(R,0)$. These two scalar problems must use exactly the same $u$.
+
+We idealize the trap as harmonic at all amplitudes. There is no cost for switches, bound on transient energy or requirement of monotone decompression. A release at $u=0$ is free flight, not an inverted potential.
+
+\newpage
+
+## 3. Results and the remaining test
+
+Write $\rho$ for spectral radius and use natural logarithms. For a chronological list of pairs $(s_i,t_i)>0$ let $W_j$ be the product, latest factor on the left, of
+$$
+ C_j(s,t)=
+ \begin{pmatrix}\cos jt&\sin jt\\-\sin jt&\cos jt\end{pmatrix}
+ \begin{pmatrix}1&js\\0&1\end{pmatrix}.
+$$
+Let $\ell=\sum_i(s_i+t_i)$ and $\lambda_j=\ell^{-1}\log\rho(W_j)$. For one pair these numbers are $L_j/(s+t)$ by determinant one.
+
+**Rate theorem (§§4–9).** The limit $A$ in §1 exists and
+$$
+ A=\sup_{\text{finite rational lists}}\min(\lambda_1,\lambda_2),
+ \qquad B\le A<\gamma,\quad \gamma\simeq0.243633472.
+$$
+Here $\gamma$ is the sharp slow-mode rate alone. The limit $A$ is unchanged if $u\ge R^{-4}$ is required during the protocol.
+
+**Comparison theorem (§§10–15; interval computations included).**
+$$
+ 0.24117773292012 < B < 0.24117773292013.
+$$
+The optimizing pair is unique. With a specified $w\simeq0.948883443$, the original question is equivalent to
+$$
+                 w\lambda_1+(1-w)\lambda_2\le B
+$$
+for every finite list. This bound holds for every single pair, and for arbitrarily many pairs whenever **all** $s_i\ge1$ and $t_i\ge13/8$. An infinitesimal insertion of the opposite setting strictly hurts inside either optimal interval.
+
+Thus any strict improvement admits a finite witness with at least one short interval. No general finite bound on the number of intervals is assumed.
+
+\newpage
+
+## 4. Independent rotations at bounded cost
+
+The endpoint group is $G=SL(2,\mathbb R)^2$. We prove that every compact subset can be reached from the identity in uniformly bounded time, using only intensities $1,1/4$.
+
+For each of these settings the common one-parameter flow has period $2\pi/\sqrt u$, since the frequencies are $\sqrt u,2\sqrt u$. All real flow times are therefore available as nonnegative times. Write $X=E_{12}$, $Y=E_{21}$ and $H=[X,Y]$, using matrix units. Denote the pair $(Z,2^kZ)$ by $Z_k$. The generators are $X_1-uY_1$, so their Lie algebra contains $X_1,Y_1$, then $H_2$, then $X_3,Y_3$ by bracketing again. Separating the two powers gives $X,Y$ in each factor independently and hence the full algebra.
+
+For clarity, let $J$ be the subgroup generated by the two flows. The span of conjugates of the two generators by elements of $J$ is invariant under the flows' adjoint actions. Differentiating shows invariance under brackets with the generators. It is thus the full six-dimensional space.
+
+Pick a basis of six such conjugates. The product of their flows in six time variables has invertible derivative at zero. A neighborhood of the identity is obtained for bounded parameters, with uniform physical time since the conjugators are fixed words and negative times can be reduced modulo periods. The subgroup is open, so it is the whole connected group (connectedness also follows by polar decomposition). Finitely many translates of this neighborhood cover any given compact set.
+
+In particular arbitrary pairs of rotations can be implemented in time at most some constant $K$. This does not assume separate control beams.
+
+\newpage
+
+## 5. From amplification to a prescribed width
+
+For a common control block of length $h$ let
+$$
+            r_j=\log\|M_j(h)\|_2\ge0,
+$$
+where the norm is the Euclidean operator norm. By oriented singular value decomposition, adding pairs of rotations before and after the block gives exactly $(D(r_1),D(r_2))$ in at most $h+2K$. All these products are statements about the actual matrices, independent of the oscillator state at the beginning of the block.
+
+**Equalization.** Two copies of the block suffice to realize $(D(a),D(a))$ for any
+$$
+                        0\le a\le 2\min_j r_j
+$$
+in time at most $2h+7K$. Indeed, between the two diagonalized copies insert independent rotations. In either mode
+$$
+ \log\|D(r)Q(\phi)D(r)\|_2
+   =\operatorname{arsinh}\big(\sinh(2r)|\cos\phi|\big),
+$$
+where $Q$ is the rotation convention of §3. This follows from the sum of squared entries. The value varies from $2r$ to zero as $\phi$ runs from zero to $\pi/2$. Choose both angles and diagonalize the resulting product once more. This also covers a parabolic or elliptic block; the $r_j$ here are not eigenvalue exponents.
+
+Conversely a protocol with the endpoint in §1 can be made exactly diagonal by one pair of initial rotations in at most $K$ extra time.
+
+Finally $r_j\le jh/2$: the largest eigenvalue of the symmetric part of the generator is $j(1-u)/2$. In particular $T(R)\ge2\log R$. Finiteness follows from §4.
+
+\newpage
+
+## 6. A limit and a finite counterexample criterion
+
+Take the supremum $A_0$ of the smaller logarithmic spectral radius per time over all finite measurable blocks of positive length. It is positive: for instance $s=4,t=2$ makes both absolute half-traces exceed one. It is at most $1/2$ by §5.
+
+For $a=\log R$, the converse construction in §5 gives
+$$
+                 a\le A_0(T(R)+K)
+$$
+by taking infima. For the other direction fix a block of length $h$ with $m=\min_j\log\rho(M_j(h))>0$. Repeat it $n=\lceil a/(2m)\rceil$ times. Each log norm is at least $nm$, so §5 gives $T(R)\le2nh+7K$. Taking limits and then the supremum proves $A=A_0$. For the positive-floor variant use this same fixed block with $u$ replaced by $\max(u,R^{-4})$. Its two matrices converge by continuous dependence, so use its own $m_R\to m$ in the ceiling. The corrective settings are allowed for large $R$.
+
+**Reduction to lists.** Partition a fixed block into small intervals, replacing the intensity on each by an off and an on piece with the same integral. On a mesh interval of length $\delta$ both propagators equal identity plus the integral of the generator up to $O(\delta^2)$ uniformly, by iterating the integral equation. Telescoping gives convergence at fixed horizon. Merge adjacent identical settings, cyclically reordering when needed; cyclic permutation preserves both spectral radii. A constant extreme setting has zero exponent. Positive pieces can be approximated by positive rational times.
+
+Continuity of spectral radius, including at a double eigenvalue, now gives §3. This argument requires no assertion about absence of singular arcs in an optimal control.
+
+\newpage
+
+## 7. Why a weighted bound is necessary
+
+Let $E$ be the closure of the vectors of spectral rates of arbitrary positive-length blocks, and $P$ its closed convex hull. They are compact in $[0,1/2]\times[0,1]$. We claim
+$$
+ A=\max_{p\in P}\min_j p_j.
+$$
+Only the upper bound on the right side needs proof. For a finite time mixture of blocks, use many consecutive copies of each block so the time fractions approach the prescribed ones. Diagonalize the product of each run by §5. The log norm in mode $j$ for a run is at least the number of copies times the single block log spectral radius. Diagonal gains add, and the extra time is bounded independently of run lengths for a fixed finite mixture. Apply §6 and take closures.
+
+Suppose $A=B$ and $(B,B)$ is attained by the cell of §10. Then $P$ is disjoint from the open quadrant $(B,\infty)^2$. By separating the two convex sets there is a nonzero normal with nonnegative components, normalized to $(w,1-w)$, such that
+$$
+       w p_1+(1-w)p_2\le B\qquad(p\in P).
+$$
+The signs follow from unboundedness of the quadrant. Conversely any such bound implies $A=B$.
+
+At an interior equal-rate cell, differentiation in the off duration forces this normal uniquely if the two rate derivatives differ. Section 10 gives just this situation. By §6 the test need only be made on rational lists. A weighted violation anywhere implies a strict joint improvement somewhere, though the violating list itself may favor just one mode. A direct two-rate witness avoids needing this separation step.
+
+\newpage
+
+## 8. Exact speed of the slow coordinate alone
+
+Write a nonzero slow solution in polar coordinates, angle $\theta$ modulo $\pi$. Then
+$$
+ \dot\theta=-v=-(\sin^2\theta+u\cos^2\theta),
+ \qquad (\log r)'=g=(1-u)\sin\theta\cos\theta.
+$$
+Let $\gamma>0$ be the unique root
+$$
+ \tfrac12\log(1+\gamma^{-2})
+     =1+\gamma(\pi/2+\arctan\gamma).
+$$
+The left side decreases from infinity to zero; the right side increases from one. Define the continuous periodic function
+$$
+ F(\theta)=\max\{-\gamma,\ \cot\theta-\gamma\csc^2\theta\}
+$$
+using $-\gamma$ at zero. Then $d=\gamma+v F-g\ge0$: check the two endpoints of the affine dependence on $u$. Equality requires off on $(\arctan\gamma,\pi/2)$ and on on its complement apart from the two boundary angles. Indeed the difference between the second entry and the first is $\cot\theta-\gamma\cot^2\theta$. At zero, equality requires $u=1$.
+
+The integral of $F$ over a period is zero by the root equation: the off arc contributes $\log(1+\gamma^{-2})/2-1$ and the remaining arc $-\gamma(\pi/2+\arctan\gamma)$. With $V'=F$ periodic,
+$$
+ \log(r(h)/r(0))=\gamma h+V(\theta(0))-V(\theta(h))-\int_0^h d.
+$$
+This bounds every slow asymptotic rate by $\gamma$. Starting vertically, release for $1/\gamma$ and rotate for $\pi/2+\arctan\gamma$ to return to the same line. The bound is sharp by repetition, also for exact single-mode expansion by §5 with just one mode.
+
+\newpage
+
+## 9. Why the joint rate is strictly smaller
+
+Along an equality trajectory the slow angle moves with speed bounded below by a positive constant. On the off arc $\sin^2\theta$ is bounded away from zero, elsewhere $v=1$ except at the switching angles, where the same lower bound works. Thus equality on any interval of positive length forces a segment of the periodic protocol of §8, up to null sets. This applies also if the integral of $d$ is zero.
+
+For that cell the fast half-trace is exactly
+$$
+ \cos(\pi+2\arctan\gamma)-\gamma^{-1}\sin(\pi+2\arctan\gamma)=1.
+$$
+Its powers grow at most linearly by Cayley-Hamilton. The fast norm on any equality segment of length $h$ is therefore at most $C(1+h)$, by allowing bounded pieces of a period at either end.
+
+Fix $h$ large enough that this log bound is below $\gamma h/3$. There is some $\delta>0$ such that $\int_0^h d\le\delta$ implies fast log norm below $\gamma h/2$, uniformly in the initial slow line. Otherwise extract convergent initial angles and weak-star convergent controls in $L^\infty$ on this fixed interval. Uniform boundedness and equicontinuity give uniform convergence along a subsequence of angles and fast matrices. The integral equations pass to the limit by affinity in $u$, as does the integral of the continuous affine defect. This would contradict the equality-segment bound.
+
+If $A=\gamma$, take exact expansions over lengths tending to infinity with both log norms per time tending to $\gamma$. Choose a maximizing initial slow unit vector for each. Section 8 gives total defect sublinear in time. Partition into intervals of length $h$; a vanishing fraction can have defect above $\delta$. By submultiplicativity and §5 on exceptional intervals and the remainder, the fast rate has limsup at most $\gamma/2$, a contradiction.
+
+\newpage
+
+## 10. Locating the candidate and normal
+
+Here and below interval claims use real balls in the supplied scripts. We first construct a stationary point; its optimality will follow separately.
+
+For $0.39\le c\le0.41$ set
+$$
+ y=\sqrt{1-c^2},\quad t=\arccos(-c),\quad
+ d=\frac{2c^2+1}{4c-1},\quad s=2(d-c)/y.
+$$
+Thus $-z_1=z_2=d>1$. Write $h=\sqrt{d^2-1}$ and $\beta=\operatorname{arcosh}(d)/(s+t)$. At this pair the partial derivatives of $L_1,L_2$ in $s$ are
+$$
+               p=y/(2h),\qquad q=2cy/h.
+$$
+Those in $t$ are $a=(y-sc/2)/h$ and $b=(4cy-2s(2c^2-1))/h$. Set
+$$
+ w=\frac{q-\beta}{q-p},\qquad G(c)=wa+(1-w)b-\beta.
+$$
+The formulas are continuous since $4c>1$ and $d>1$. The script **benchmark.py** checks $G(0.39)>0>G(0.41)$, then makes 116 bisections preserving certified opposite signs. Take any root in the last bracket. Write $S,T_*,D_*,B_*$ for its $s,t,d,\beta$.
+
+The enclosures give $S\simeq3.925392804$, $T_*\simeq1.982417384$, $B_*$ in the interval of §3, and $1>w>16(1-w)>0$. With this fixed weight the gradient of
+$$
+       wL_1+(1-w)L_2-B_*(s+t)
+$$
+vanishes at the root and its value is zero. The derivative in $s$ also shows uniqueness of the possible supporting weight there.
+
+\newpage
+
+## 11. Norms adapted to the same cell
+
+We need a majorant that still works for products of many different cells. At the candidate let $P_j$ have the contracting and expanding real eigenvectors of $C_j(S,T_*)$ as columns, in that order. Normalize the first to length one and the second to $1/2$ for $j=1$, $2/5$ for $j=2$. Explicitly, before scaling use
+$$
+ \binom{\lambda-\cos(jT_*)+jS\sin(jT_*)}{-\sin(jT_*)},
+ \qquad \lambda=(-1)^j\big(D_*\mp\sqrt{D_*^2-1}\big),
+$$
+with the minus first. Direct substitution uses the second row of the cell and its characteristic equation.
+
+Keeping these bases fixed, put
+$$
+ N_j(s,t)=\log\|P_j^{-1} C_j(s,t)P_j\|_2,\qquad
+ H=wN_1+(1-w)N_2-B_*(s+t).
+$$
+Then $N_j\ge L_j$ and equality holds at the candidate by diagonalization. Both functions are differentiable there, so their gradients agree. It follows that $H$ vanishes there with zero gradient.
+
+For $M=P_j^{-1} C_j(s,t)P_j$ set
+$$
+ v=\tfrac12(M_{11}-M_{22},M_{12}+M_{21}),\qquad z=v\cdot v.
+$$
+Since $4z=\|M\|_F^2-2$ and the singular values are reciprocal,
+$$
+                           N_j=\operatorname{arsinh}\sqrt z.
+$$
+The adapted norms are used only on a subset of cells. They need not give the desired estimate on very short arcs. In particular a pure full-intensity rotation need not be orthogonal in these bases.
+
+\newpage
+
+## 12. Certified curvature on a neighborhood
+
+Use the closed rectangle
+$$
+             U=[7/2,9/2]\times[31/16,33/16].
+$$
+The candidate lies in its interior. We check $z>0$ for each mode and negative definiteness of the Hessian of $H$ everywhere in $U$.
+
+To reproduce **products.py**, each component of $v$ is of the form
+$$
+        s(A\cos jt+B'\sin jt)+E\sin jt,
+$$
+where $A,B',E$ come from applying the linear operation in §11 (conjugation then extraction) respectively to $jE_{12},-jE_{22},E_{12}-E_{21}$. There is no identity contribution. Use $v_{ss}=0$, $v_{tt}=-j^2v$ and differentiate once in each variable for $v_{st}$. With $\alpha,\nu\in\{s,t\}$ the Hessian entry of $N_j$ is
+$$
+ \frac{ v_\alpha\cdot v_\nu+v\cdot v_{\alpha\nu}
+   -\frac{1+2z}{z(1+z)}(v\cdot v_\alpha)(v\cdot v_\nu)}
+ {\sqrt{z(1+z)}}.
+$$
+
+Subdivide uniformly into $64\times32$ closed boxes. For the weighted Hessian on each box the first diagonal entry is strictly negative and the determinant strictly positive by outward enclosures, including uncertainty of the root. The linear term contributes zero.
+
+Consequently $H<0$ in $U$ except at the candidate, by integration on straight segments. This proves a strict bound there for both the weighted log norm and the weighted log spectral radius after subtracting the time cost. The estimate is independent of how many such cells are composed.
+
+\newpage
+
+## 13. All single cells, including time mixtures
+
+We now show
+$$
+ wL_1+(1-w)L_2\le B_*(s+t)
+$$
+for all cells with equality only at $(S,T_*)$.
+
+Reducing $t$ modulo $\pi$ preserves both absolute half-traces and can only lower the cost. For $s\ge16$ the log spectral radii are at most $\log(1+2s)$ by the rotation and shear formula. At $s=16$ this is strictly below $B_*s$ and its derivative stays below $B_*$. Thus it suffices to check $[0,16]\times[0,4]$ excluding zero total time.
+
+Starting with that rectangle, **benchmark.py** accepts a closed box by one of three rules.
+
+1. It lies in $U$, covered by §12.
+2. $|z_1|\le1$ throughout, either by interval evaluation or because $s,t\le1$ (then $\cos t-s\sin t/2\in[-1,1]$). Here $L_1=0$, $L_2\le s+t$ by §5 and $1-w<B_*$.
+3. Upper bounds on both absolute half-traces, then monotonicity of $\operatorname{arcosh}\max(1,\cdot)$, give a strict weighted bound against $B_*$ times the **lower** total time.
+
+Otherwise bisect $s$ when its half-width is at least four times the other half-width, and $t$ otherwise. The three terminal counts are $8,11,3917$, with maximum depth 24. Every split covers the parent. The origin needs no strict inequality.
+
+The two rates coincide at the candidate. This proves $B=B_*$, uniqueness, and the supporting-weight claim of §7. No convex combination of single-cell spectral rates improves the benchmark. This last statement alone would not control actual short alternating products with changing eigenvectors.
+
+\newpage
+
+## 14. Arbitrary products with minimum durations
+
+For $s\ge1$, $t\ge13/8$ we prove $H\le0$ with equality only at the candidate. Reduce $t$ by multiples of $\pi$ into $[13/8,13/8+\pi)$: each matrix changes at most by a sign. The basis matrices satisfy $|\det P_j|>1/8$ by interval evaluation and $\|P_j\|_F^2\le5/4$ by construction. Thus
+$$
+ \|P_j\|_2\|P_j^{-1}\|_2
+     \le \|P_j\|_F^2/|\det P_j| <10.
+$$
+For $s\ge32$ the majorant $\log(10(1+2s))$ is less than $B s$ by the value and derivative at 32 and concavity.
+
+**products.py** starts with $[0,32]\times[13/8,45/8]$ and uses the subdivision rule in §13. It discards boxes ending at or below $s=1$, delegates boxes inside $U$ to §12, or bounds each component of $v$ in absolute value and uses §11 to certify $H<0$. Terminal counts are $7,8,8942$, maximum depth 26. The line $s=1$ is covered by continuity from above; to see strictness there, take a convergent sequence from $s>1$ and a subsequence in one common closed strict box (only finitely many boxes occur, and $U$ is remote).
+
+For a list in this class submultiplicativity gives
+$$
+  \log\rho(W_j)\le \log\|P_j^{-1}W_jP_j\|_2
+                     \le\sum_i N_j(s_i,t_i).
+$$
+The weighted sum divided by total time is therefore at most $B$. Equality requires every pair to be the candidate. In an off/on periodic schedule use maximal intervals and cut at an on-to-off switch.
+
+\newpage
+
+## 15. Inserting a short extra pulse
+
+Perturb a candidate period by inserting duration $\epsilon$ of the opposite setting inside one of its intervals. Consider the derivative at zero of
+$$
+         w\log\rho(W_1)+(1-w)\log\rho(W_2)-B\ell.
+$$
+At a junction it vanishes by §10. Write $h=\sqrt{D_*^2-1}$. At zero each log spectral radius has derivative $(-1)^j/h$ times the derivative of the signed half-trace (the trace divided by two, before taking absolute value).
+
+**On pulse at time $y$ into the release.** Writing $F_j,Q_j$ for the shear and rotation of §3, differentiate
+$Q_j(T_*)F_j(S-y)Q_j(\epsilon)F_j(y)$.
+Relative to $y=0$, the half-trace derivative changes by $j^3 y(S-y)\sin(jT_*)/2$. Thus the weighted derivative is
+$$
+ \frac{y(S-y)}{2h}\left[-w\sin T_*+8(1-w)\sin(2T_*)\right]<0
+$$
+for $0<y<S$, since $\pi/2<T_*<\pi$.
+
+**Off pulse at time $y$ into the rotation.** Differentiate
+$Q_j(T_*-y)F_j(\epsilon)Q_j(y)F_j(S)$.
+The half-trace derivative changes by
+$j^2 S\sin(jy)\sin(j(T_*-y))/2$. Thus for $0<y<T_*$ the weighted derivative is
+$$
+ \frac{S\sin y\sin(T_*-y)}{2h}
+ \big[-w+16(1-w)\cos y\cos(T_*-y)\big]<0
+$$
+by §10. These formulas also follow by replacing the inserted factor by its generator. They concern a fixed interior location and first order only; they do not exclude a finite change or coalescing switching times.
+
+\newpage
+
+## 16. Upper approximations without periodicity assumptions
+
+For $0\le\alpha\le1$ put
+$$
+ p(\alpha)=\max_{q\in P}(\alpha q_1+(1-\alpha)q_2),\qquad
+ p_h(\alpha)=\sup_{u}\frac{\alpha r_1+(1-\alpha)r_2}{h}
+$$
+with log norms over duration $h$ as in §5. The separation argument at the level $A$ gives $A=\min_\alpha p(\alpha)$, whether or not $A=B$.
+
+In fact
+$$
+            p(\alpha)\le p_h(\alpha)\le(1+2K/h)p(\alpha).
+$$
+For the first bound periodically repeat any block, split into intervals of length $h$ and use submultiplicativity plus §5 on the remainder. The log norm of a power is at least the number of copies times log spectral radius. For the second, diagonalize any duration-$h$ product at cost at most $2K$ and use the resulting spectral rates in $P$.
+
+There is also a finite, if expensive, limiting scheme. For fixed $h$ take $n$ equal time steps, off then on on each, rounding the on fraction to a multiple of $1/n$. Denote the corresponding finite maximum by $\widehat p_h$. With $\delta=h/n$ the first order error per step is at most $2\delta/n$ and the two tails together at most $4\delta^2e^{2\delta}$, since the generator norm is at most two. Telescoping and the Lipschitz bound for log on $[1,\infty)$ give
+$$
+ 0\le p_h-\widehat p_h\le e^{2h}(2+4h)/n
+$$
+uniformly in $\alpha$. Minimize the finite maximum of affine functions and add this error for an upper bound. Taking $h$ through the positive integers and $n$ sufficiently fast growing gives convergence. Lower bounds follow by enumeration in §6. Neither procedure by itself detects exact equality in finite time.
+
+\newpage
+
+## 17. What to verify
+
+**For a negative answer.** Give positive rational off/on durations in chronological order. Multiply the two corresponding lists and check for each $j$ that
+$$
+        |\operatorname{tr} W_j|/2 > \cosh(B\ell).
+$$
+This is sufficient, and some such list must exist if $A>B$. One may instead violate the supporting inequality of §§7 and 10. In particular a strict violation of the two-rate test needs no proof that the proposed word is optimal.
+
+The auxiliary checker **word.py** uses real balls. It accepts only a strict two-rate excess; a failed comparison is inconclusive. It uses the fixed root bracket of §10, so extremely close calls may also require refining the benchmark. A premature rounding of $B$ downwards can produce a false discovery.
+
+**For a positive answer.** Control every finite list, including products with very short intervals. Sections 6–7 explain why this covers measurable controls. One option would be a bounded function on the pair of projective angles whose change compensates excess weighted growth along both extreme flows. For example, if a continuously differentiable periodic $V$ satisfies
+$$
+ w g_1+(1-w)g_2+\sum_{j=1}^2 \partial_j V\,\dot\theta_j\le B
+$$
+pointwise for $u=0,1$, with $g_j=j(1-u)\sin\theta_j\cos\theta_j$ and $\dot\theta_j=-j(\sin^2\theta_j+u\cos^2\theta_j)$, it holds by affinity for all settings. Integrate on repetitions, choosing maximizing initial directions separately, and divide by total time. No such certificate is asserted here.
+
+For the present partial results check the exact reachability argument, the compactness step, and the matrix and interval reductions separately. Sampling the period lengths is not a validation of the universal bounds.
+
+\newpage
+
+## 18. Independent checks and limits of the evidence
+
+The two interval programs use Python with python-flint 0.9.0 at 180 bits. They start from rational data, test signs of enclosures and stop on failure, with depth caps above the reported depths. Trigonometric arguments are in radians. The bisection need not assume uniqueness of the root: existence in the final bracket suffices and optimality then follows from the global comparison. The scripts and their mathematical interpretation are offered for review.
+
+**audit.py** uses a different, numerical route with mpmath at 72 decimal digits:
+
+- solve the three equations in $s,t,w$ directly using derivatives of rates from matrix traces, without eliminating either duration;
+- recompute both Hessians by numerical differentiation of a Frobenius-norm formula after a numerical eigendecomposition;
+- check the nilpotent square at the slow-only optimizer and differentiate the inserted products at 38 interior points;
+- form seven periods in each mode, use two copies and the angles of §5 to target $a=5$. After the last rotation the two covariance errors in Frobenius norm are below $10^{-60}$.
+
+This last check tests the matrix construction, not a particular synthesis of the corrective rotations. Numerical differentiation and exploratory searches are not used as inequalities.
+
+For a rejection test, the rational pair $(4,9/5)$ gives slow rate above $B$ but fast rate zero. The rounded pair $(3.92539,1.98242)$ has fast rate above $B$ but slow rate below it. Both fail the joint test. The latter passes at the deliberately lower comparison level $0.24117$. The checker is also tested on uncertainty, equality and malformed lists.
+
+The narrow remaining gap between $B$ and $\gamma$ is real as an interval of candidate bounds. We have not proved any positive gap between $A$ and $B$.
+
+\newpage
+
+## 19. Nearby physical questions
+
+Our question concerns a common waveform at ratio $1:2$ and the sharp leading rate for unbounded width ratio. It is a new formulation to our knowledge, not an attribution of this question to the following authors.
+
+**One coordinate.** D. Stefanatos, H. Schaettler and J.-S. Li, [Minimum-Time Frictionless Atom Cooling in Harmonic Traps](https://arxiv.org/abs/1012.3646v2), consider one width with a range permitting expulsive potentials. D. Stefanatos, [minimum-time thermal transitions](https://doi.org/10.1109/TAC.2017.2684083), [preprint](https://arxiv.org/abs/1603.01545v1), (31), Problems 1–2 and Theorem 2, treats positive frequency bounds. His [An Exponential Bound in the Quest for Absolute Zero](https://doi.org/10.1103/PhysRevE.96.042103), [preprint](https://arxiv.org/abs/1706.07483v1), (27), Theorem 2 and §IV, gives logarithmic-time scaling for one oscillator. None of the one-mode times is used as a sharp joint rate here.
+
+**Shared intensity.** M. Palmero et al., [Fast expansions and compressions of trapped-ion chains](https://arxiv.org/abs/1502.00998v2), (11)–(14), explicitly face compatibility of several scale and displacement functions with one trap frequency. The physical equilibrium positions can move. G. Marocco, D. C. Moore and D. Carney, [three-dimensional squeezing](https://arxiv.org/abs/2601.22283v1), (1) and the discussion of repeated jumps, exploit simultaneous odd quarter turns, e.g. frequency ratio $1:3$. The odd-quarter matching does not work at $1:2$.
+
+Y. Sagi et al., [Motional refocusing for trap-off Rydberg gates](https://arxiv.org/abs/2608.04812v1), §VI and Appendix C, use the same type of common intensity and leave global multimode recovery time open. They prescribe a dark interval and require return to the original oscillator, $M_jM_j^\top=I$. Our target is different even before taking the limit.
+
+\newpage
+
+## 20. Switching theory and status
+
+Planar switched-system theory is relevant to the solo calculation. See M. Balde and U. Boscain, [the nondiagonalizable case](https://arxiv.org/abs/math/0610401), and A. Agrachev and M. Motta, [Lyapunov Exponents of Linear Switched Systems](https://arxiv.org/abs/2312.11317v1), for work on a single planar system. We derive the solo constant directly in §8, without using a classification or numerical formula from these works.
+
+There is also a general distinction between periodic and unrestricted switching. See J. Bochi and I. D. Morris, [a Poincaré-Bendixson theorem for Bebutov shifts](https://arxiv.org/abs/2601.05863v1), on periodic stability in low dimensions, and I. D. Morris, [periodic versus arbitrary switching](https://arxiv.org/abs/2510.08074v1). Even proving that periodic tests suffice is different from proving that one release and one rotation suffice. For the pair of oscillators the spectral radius of the block diagonal direct sum selects the **larger** modal exponent, not the smaller one required here.
+
+The search included trap expansion and decompression, frictionless cooling, quantum refrigerators, common control and simultaneous squeezing, frequency jumps, ion chains, multimode trap echoes, planar switching and Lyapunov exponents. No statement or resolution of the particular equality in §1 was found. This is a bounded literature search, not a priority claim.
+
+The physical restriction in the question is that two motions with different periods see the same pulse at every instant. Under this restriction a slow-mode optimal cycle leaves the fast coordinate exactly at the boundary of exponential growth. Whether the best compromise fits in one pair of intervals remains unresolved.
+
+Software instructions, contribution details and licenses are in the accompanying guide.
